@@ -1,0 +1,124 @@
+[gd_scene load_steps=13 format=3 uid="uid://d0vioh37v4yr8"]
+
+[ext_resource type="Script" path="res://game.gd" id="1_axh6b"]
+[ext_resource type="Texture2D" uid="uid://utefm6wc7cn5" path="res://icons.png" id="1_cpdtx"]
+[ext_resource type="Texture2D" uid="uid://bnwokbcovtows" path="res://bg.jpg" id="1_qlsrt"]
+[ext_resource type="PackedScene" uid="uid://b4oebkhxfajrs" path="res://routes/Home.tscn" id="4_pg31e"]
+[ext_resource type="PackedScene" uid="uid://ckqfm2h1p24cm" path="res://routes/WoodCutting.tscn" id="5_4sk7x"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7tejj"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6kdbr"]
+bg_color = Color(0.176471, 0.207843, 0.258824, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_au6me"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.317647, 0.364706, 0.443137, 1)
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fr7vr"]
+bg_color = Color(0.317647, 0.364706, 0.443137, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xyrha"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bj1kh"]
+atlas = ExtResource("1_cpdtx")
+region = Rect2(96, 128, 32, 32)
+margin = Rect2(16, 0, 0, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3oyil"]
+atlas = ExtResource("1_cpdtx")
+region = Rect2(32, 320, 32, 32)
+margin = Rect2(16, 0, 0, 0)
+
+[node name="Game" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_axh6b")
+
+[node name="LayoutContainer" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="Navigation" type="Panel" parent="LayoutContainer"]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_7tejj")
+
+[node name="ColorRect" type="ColorRect" parent="LayoutContainer/Navigation"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.176471, 0.207843, 0.258824, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="LayoutContainer/Navigation"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.02
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 8
+
+[node name="Camp" type="Button" parent="LayoutContainer/Navigation/VBoxContainer" groups=["navigation_button"]]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+theme_override_constants/outline_size = 0
+theme_override_constants/h_separation = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_6kdbr")
+theme_override_styles/hover = SubResource("StyleBoxFlat_au6me")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_fr7vr")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_xyrha")
+text = "Camp
+"
+icon = SubResource("AtlasTexture_bj1kh")
+alignment = 0
+
+[node name="Woodcutting" type="Button" parent="LayoutContainer/Navigation/VBoxContainer" groups=["navigation_button"]]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_constants/outline_size = 0
+theme_override_constants/h_separation = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_6kdbr")
+theme_override_styles/hover = SubResource("StyleBoxFlat_au6me")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_fr7vr")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_xyrha")
+text = "Woodcutting
+"
+icon = SubResource("AtlasTexture_3oyil")
+alignment = 0
+
+[node name="ContentPane" type="PanelContainer" parent="LayoutContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ContentBackground" type="TextureRect" parent="LayoutContainer/ContentPane"]
+layout_mode = 2
+texture = ExtResource("1_qlsrt")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="ContentRoot" type="Control" parent="LayoutContainer/ContentPane"]
+layout_mode = 2
+
+[node name="Camp" parent="LayoutContainer/ContentPane/ContentRoot" instance=ExtResource("4_pg31e")]
+
+[node name="Woodcutting" parent="LayoutContainer/ContentPane/ContentRoot" instance=ExtResource("5_4sk7x")]
+visible = false

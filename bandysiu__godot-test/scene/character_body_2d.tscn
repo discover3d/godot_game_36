@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://c30dwafbkmuia"]
+
+[ext_resource type="Script" path="res://scene/character_body_2d.gd" id="1_qdxqv"]
+[ext_resource type="Texture2D" uid="uid://bcmimkldu88fv" path="res://assets/knight_idle_anim_f0.png" id="2_wakal"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_efiup"]
+radius = 4.0
+
+[node name="CharacterBody2D" type="CharacterBody2D"]
+slide_on_ceiling = false
+script = ExtResource("1_qdxqv")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(5, 5)
+texture = ExtResource("2_wakal")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_efiup")

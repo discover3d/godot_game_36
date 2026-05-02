@@ -1,0 +1,42 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="MuaCore"
+run/main_scene="res://tscn/UIHomePanel.tscn"
+config/features=PackedStringArray("4.3", "C#", "Forward Plus")
+config/icon="res://icon.svg"
+
+[autoload]
+
+SingletonManager="*res://scripts/MuAaaa/SingletonKit/SingletonManager.cs"
+LogSharedBuffer="*res://addons/AnimaLog/LogSharedBuffer.cs"
+
+[display]
+
+window/size/viewport_width=1080
+window/size/viewport_height=1920
+
+[dotnet]
+
+project/assembly_name="MuaCore"
+
+[editor]
+
+movie_writer/disable_vsync=true
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/AnimaLog/plugin.cfg", "res://addons/slicebutton/plugin.cfg")
+
+[xr]
+
+shaders/enabled=true

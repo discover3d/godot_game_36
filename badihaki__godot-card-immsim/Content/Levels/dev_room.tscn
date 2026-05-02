@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3 uid="uid://dr5ttjpc68acd"]
+
+[ext_resource type="PackedScene" uid="uid://ca22ahheiggap" path="res://Systems/Characters/Player/player.tscn" id="1_acj2i"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r2nwa"]
+albedo_color = Color(0.54902, 0.72549, 0.282353, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_0j5x0"]
+material = SubResource("StandardMaterial3D_r2nwa")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gn1ce"]
+size = Vector3(1.99771, 1, 1.99626)
+
+[node name="DevRoom" type="Node3D"]
+
+[node name="Player" parent="." instance=ExtResource("1_acj2i")]
+
+[node name="Env" type="Node3D" parent="."]
+
+[node name="Ground" type="MeshInstance3D" parent="Env"]
+transform = Transform3D(10, 0, 0, 0, 0.1, 0, 0, 0, 10, 0, -1.16812, 0)
+mesh = SubResource("PlaneMesh_0j5x0")
+skeleton = NodePath("StaticBody3D")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Env/Ground"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Env/Ground/StaticBody3D"]
+shape = SubResource("BoxShape3D_gn1ce")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Env"]
+transform = Transform3D(0.347083, 0.831922, 0.432942, -0.937834, 0.307886, 0.160227, 0, -0.46164, 0.887067, 0, 0, 0)

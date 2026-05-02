@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://ckqfm2h1p24cm"]
+
+[ext_resource type="Script" path="res://routes/wood-cutting.gd" id="1_1qskm"]
+[ext_resource type="Texture2D" uid="uid://utefm6wc7cn5" path="res://icons.png" id="1_yaihl"]
+
+[node name="WoodCutting" type="Node2D"]
+script = ExtResource("1_1qskm")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(136, 92)
+texture = ExtResource("1_yaihl")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)

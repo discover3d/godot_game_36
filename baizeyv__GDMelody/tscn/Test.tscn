@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://cta1jlm3c4aku"]
+
+[node name="Test" type="Node2D"]
+
+[node name="ResourcePreloader" type="ResourcePreloader" parent="."]
+
+[node name="LineEdit" type="LineEdit" parent="."]
+offset_right = 67.0625
+offset_bottom = 31.0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="LineEdit"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0

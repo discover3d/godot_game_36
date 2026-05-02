@@ -1,0 +1,46 @@
+[gd_scene load_steps=7 format=3 uid="uid://ca22ahheiggap"]
+
+[ext_resource type="Script" path="res://Systems/Characters/Player/Scripts/player.gd" id="1_dmyh4"]
+[ext_resource type="PackedScene" uid="uid://bk4fcqphmlr80" path="res://Systems/Characters/Player/Graphics/player.glb" id="2_3wjfi"]
+[ext_resource type="Script" path="res://Systems/Characters/Player/Scripts/State Machine/PlayerStateMachine.gd" id="3_4fh8l"]
+[ext_resource type="Script" path="res://Systems/Characters/Player/Scripts/State Machine/States/PlayerGroundedState.gd" id="4_v4kgq"]
+[ext_resource type="Script" path="res://Systems/Characters/Player/Scripts/State Machine/States/PlayerAirState.gd" id="5_v0ryd"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_e1ke7"]
+radius = 0.205154
+height = 2.02504
+
+[node name="Player" type="CharacterBody3D"]
+script = ExtResource("1_dmyh4")
+
+[node name="Character" parent="." instance=ExtResource("2_3wjfi")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, 0)
+
+[node name="Body" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0474049, 0)
+shape = SubResource("CapsuleShape3D_e1ke7")
+
+[node name="SelfieStick" type="SpringArm3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.965926, 0.258819, 0, -0.258819, 0.965926, 0, 0.976615, 0)
+spring_length = 5.5
+margin = 0.5
+
+[node name="Camera3D" type="Camera3D" parent="SelfieStick"]
+fov = 90.0
+
+[node name="Cards" type="Node" parent="."]
+
+[node name="Hand" type="Node" parent="Cards"]
+
+[node name="Deck" type="Node" parent="Cards"]
+
+[node name="Void" type="Node" parent="Cards"]
+
+[node name="StateMachine" type="Node" parent="."]
+script = ExtResource("3_4fh8l")
+
+[node name="Grounded" type="Node" parent="StateMachine"]
+script = ExtResource("4_v4kgq")
+
+[node name="InAir" type="Node" parent="StateMachine"]
+script = ExtResource("5_v0ryd")

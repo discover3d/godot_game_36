@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3 uid="uid://b1583kl52nxtp"]
+
+[ext_resource type="PackedScene" uid="uid://c30dwafbkmuia" path="res://scene/character_body_2d.tscn" id="1_4natg"]
+[ext_resource type="Texture2D" uid="uid://dm7c4ya8vfapv" path="res://icon.svg" id="2_aaucu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rk8jg"]
+size = Vector2(1065, 20)
+
+[node name="Node2D" type="Node2D"]
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(553, 465)
+shape = SubResource("RectangleShape2D_rk8jg")
+
+[node name="CharacterBody2D" parent="." instance=ExtResource("1_4natg")]
+position = Vector2(120, 92)
+
+[node name="Icon" type="Sprite2D" parent="."]
+position = Vector2(345, 260)
+texture = ExtResource("2_aaucu")

@@ -1,0 +1,51 @@
+[gd_scene load_steps=3 format=3 uid="uid://u4earpj15u5a"]
+
+[ext_resource type="Script" path="res://scripts/Example/ExampleLoadAsync.cs" id="2_07d43"]
+[ext_resource type="Texture2D" uid="uid://qyhe4ow02sr4" path="res://icon.svg" id="2_7fowu"]
+
+[node name="UiHomePanel" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+
+[node name="Node2D" type="Node2D" parent="."]
+position = Vector2(461, 637)
+
+[node name="Sprite2D" type="Sprite2D" parent="Node2D"]
+texture = ExtResource("2_7fowu")
+
+[node name="Container" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="."]
+clip_children = 1
+layout_mode = 1
+offset_left = 147.0
+offset_top = 43.0
+offset_right = 308.0
+offset_bottom = 161.0
+scale = Vector2(1.15725, 0.93827)
+texture = ExtResource("2_7fowu")
+expand_mode = 1
+
+[node name="TextureRect" type="TextureRect" parent="TextureRect"]
+layout_mode = 0
+offset_left = 58.0
+offset_top = 102.0
+offset_right = 186.0
+offset_bottom = 230.0
+rotation = -0.785397
+texture = ExtResource("2_7fowu")
+
+[node name="Node" type="Node" parent="." node_paths=PackedStringArray("sprite")]
+script = ExtResource("2_07d43")
+sprite = NodePath("../Node2D/Sprite2D")
